@@ -7,7 +7,10 @@
 }:
 {
   config = {
-    environment.systemPackages = with pkgs; [ wl-gammarelay-applet ];
+    environment.systemPackages = with pkgs; [
+      wl-gammarelay-applet
+      networkmanagerapplet
+    ];
 
     services = {
       resolved.extraConfig = ''

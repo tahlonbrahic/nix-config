@@ -5,7 +5,7 @@
       "tahlon" = {
         home.packages = with pkgs; [ multivnc ];
         frostbite = {
-          browser.firefox.enable = true;
+          #browser.firefox.enable = true;
           programs = {
             git = {
               enable = true;
