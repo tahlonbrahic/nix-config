@@ -29,7 +29,8 @@
 
   virtualisation.spiceUSBRedirection.enable = true;
 
-  programs.kdeconnect.enable = true;
+  programs.adb.enable = true;
+  virtualisation.waydroid.enable = true;
 
   services.syncthing = {
     enable = false;
@@ -60,7 +61,19 @@
   # };
 
   services.mullvad-vpn.enable = true;
+  services.monero = {
+    enable = true;
+    mining = {
+      enable = false;
+      threads = 2;
+      address = "459Lsr3ah4LLnQzxZG3tHo4pTnnzGsMw1B83bB314MC1FtNG61722kREoXu2WCtauGcQTGA8Cnb2LdAsvGtvo77y9cu7Esc";
+    };
+    prune = true;
+  };
+
   environment.systemPackages = with pkgs; [
+    bisq2
+    moonlight-qt
     drawio
     quickemu
     satisfactorymodmanager
@@ -71,13 +84,16 @@
     librecad
     chromium
     monero-gui
+    freetube
     xmrig
+    nextcloud-client
     tor-browser
     wineWowPackages.stable
     wineWowPackages.waylandFull
     winetricks
     protontricks
     vesktop
+    scrcpy
     (lutris.override {
       extraLibraries = pkgs: [
         libproxy
