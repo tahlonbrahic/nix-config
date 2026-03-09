@@ -8,14 +8,13 @@
     backupFileExtension = lib.mkForce "temp";
     users = {
       "tahlon" = {
-        services.syncthing = {
-          enable = true;
-          tray.enable = true;
-        };
         home.packages = with pkgs; [
           prismlauncher
           limo
           blueman
+          proton-pass
+          protonmail-desktop
+          proton-authenticator
         ];
         frostbite = {
           browser = {

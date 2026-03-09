@@ -18,6 +18,11 @@
   #  ];
   #};
   services.openssh.enable = true;
+  services.hardware.openrgb = {
+    enable = true;
+    motherboard = "amd";
+    package = pkgs.openrgb-with-all-plugins;
+  };
 
   services.logind = {
     powerKey = "ignore";
@@ -61,17 +66,19 @@
   # };
 
   services.mullvad-vpn.enable = true;
-  services.monero = {
-    enable = true;
-    mining = {
-      enable = false;
-      threads = 2;
-      address = "459Lsr3ah4LLnQzxZG3tHo4pTnnzGsMw1B83bB314MC1FtNG61722kREoXu2WCtauGcQTGA8Cnb2LdAsvGtvo77y9cu7Esc";
-    };
-    prune = true;
-  };
+  #services.monero = {
+  #  enable = true;
+  #  mining = {
+  #    enable = false;
+  #    threads = 2;
+  #    address = "459Lsr3ah4LLnQzxZG3tHo4pTnnzGsMw1B83bB314MC1FtNG61722kREoXu2WCtauGcQTGA8Cnb2LdAsvGtvo77y9cu7Esc";
+  #  };
+  #  prune = true;
+  #};
 
   environment.systemPackages = with pkgs; [
+    localsend
+    gajim
     bisq2
     moonlight-qt
     drawio
