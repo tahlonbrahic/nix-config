@@ -2,19 +2,20 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   hardware.ckb-next.enable = true;
   services = {
-    openssh.enable = lib.mkForce true;
-    openssh.passwordAuthentication = lib.mkForce true;
+    openssh.enable = lib.mkforce true;
+    openssh.passwordauthentication = lib.mkforce true;
     xserver.enable = true;
-    xserver.displayManager.gdm.enable = true;
-    xserver.desktopManager.gnome.enable = true;
-    xserver.displayManager.gdm.wayland = false;
+    xserver.displaymanager.gdm.enable = true;
+    xserver.desktopmanager.gnome.enable = true;
+    xserver.displaymanager.gdm.wayland = false;
     gnome.gnome-keyring.enable = true;
     #greetd.settings.default_session.command = '''';
   };
-  security.pam.services.display-manager.enableGnomeKeyring = true;
-  services.greetd.enable = lib.mkForce false;
-  environment.systemPackages = with pkgs; [hydrapaper];
+  security.pam.services.display-manager.enablegnomekeyring = true;
+  services.greetd.enable = lib.mkforce false;
+  environment.systempackages = with pkgs; [ hydrapaper ];
 }

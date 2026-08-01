@@ -35,6 +35,18 @@
     options = ["fmask=0077" "dmask=0077"];
   };
 
+  fileSystems."/azazel" = {
+    device = "tahlon@10.0.10.197:/";
+    fsType = "sshfs";
+    options = [
+      "nodev"
+      "noatime"
+      "allow_other"
+      "IdentityFile=/home/tahlon/.ssh/id_ed25519"
+    ];
+  };
+
+
   swapDevices = [];
 
   networking.useDHCP = lib.mkDefault true;

@@ -15,8 +15,12 @@
           proton-pass
           protonmail-desktop
           proton-authenticator
+          freecad-wayland
+          tor-browser
+          kicad
         ];
         frostbite = {
+          display.hyprland.enable = false;
           browser = {
             librewolf.enable = true;
           };

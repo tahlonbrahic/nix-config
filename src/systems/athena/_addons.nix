@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -17,12 +18,24 @@
   #    }
   #  ];
   #};
-  services.openssh.enable = true;
   services.hardware.openrgb = {
     enable = true;
     motherboard = "amd";
     package = pkgs.openrgb-with-all-plugins;
   };
+  hardware.ckb-next.enable = true;
+  services = {
+    openssh.enable = lib.mkForce true;
+    openssh.passwordAuthentication = lib.mkForce true;
+    xserver.enable = true;
+    xserver.displayManager.gdm.enable = true;
+    xserver.desktopManager.gnome.enable = true;
+    xserver.displayManager.gdm.wayland = false;
+    gnome.gnome-keyring.enable = true;
+    #greetd.settings.default_session.command = '''';
+  };
+  security.pam.services.display-manager.enableGnomeKeyring = true;
+  services.greetd.enable = lib.mkForce false;
 
   services.logind = {
     powerKey = "ignore";
@@ -77,6 +90,9 @@
   #};
 
   environment.systemPackages = with pkgs; [
+    hydrapaper
+    zig
+    vscodium
     localsend
     gajim
     bisq2
@@ -89,6 +105,8 @@
     openscad
     blender
     librecad
+    tigervnc
+    wayvnc
     chromium
     monero-gui
     freetube
