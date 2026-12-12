@@ -35,16 +35,11 @@
         };
 
         services = {
-          #hyprpolkit.enable = true;
-          #shikane
           kanshi.enable = true;
-          #linux-wallpaperengine = {
-          #  enable = true;
-          #  assetsPath = "${inputs.frostbite.inputs.assets.outPath}";
-          #};
         };
 
-        home.packages = [ pkgs.nwg-displays ];
+      gaming.enable = true;
+      home.packages = [ pkgs.nwg-displays ];
 
         #systemd.user.services.ashell = {
         #  Unit = {
@@ -60,6 +55,15 @@
 
         #  Install.WantedBy = ["hyprland-session.target"];
         #};
+        hydenix.hm.hyprland = {
+          monitors.overrideConfig = lib.mkForce ''
+            monitor=eDP-1,1920x1080@60.05,1920x480,1.5
+            monitor=DP-1,1920x1200@59.95,0x0,1.0
+          '';
+        };
+
+        hydenix.hm.shell.zsh.enable = lib.mkForce false;
+        hydenix.hm.shell.fish.enable = lib.mkForce true;
 
         frostbite = {
           browser = {

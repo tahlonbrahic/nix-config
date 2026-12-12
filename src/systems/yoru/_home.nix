@@ -3,9 +3,8 @@
   home-manager = {
     users = {
       "tahlon" = {
-        home.packages = with pkgs; [ multivnc ];
+        home.packages = with pkgs; [ ];
         frostbite = {
-          #browser.firefox.enable = true;
           programs = {
             git = {
               enable = true;
