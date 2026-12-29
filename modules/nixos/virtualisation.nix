@@ -5,6 +5,7 @@
     libvirtd = {
       enable = true;
       qemu.runAsRoot = true;
+      qemu.swtpm.enable = true;
     };
 
     podman = {

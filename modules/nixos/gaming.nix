@@ -5,6 +5,7 @@
     artix-games-launcher
     bolt-launcher
     bottles
+    discord
     heroic
     (lutris.override {
       extraPkgs = pkgs: [ pkgs.gamemode ];

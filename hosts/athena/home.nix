@@ -5,16 +5,15 @@
     description = "Tahlon Brahic";
     extraGroups = [ "dialout" "gamemode" "libvirtd" "netadmin" "network" "networkmanager" "podman" "seat" "video" "wheel" "wireshark" ];
     isNormalUser = true;
-
     packages = with pkgs; [
-      tree
     ];
   };
 
-  home-manager = {
-    useGlobalPkgs = true;
+  home-manager.users.tahlon = {
+    home.stateVersion = "26.11";
 
-    useUserPackages = true;
+    imports = [
+      ../../modules/home-manager
+    ];
   };
 }
-
