@@ -7,9 +7,10 @@
     ./apps.nix
     ./audio.nix
     ./cli.nix
+    ./display.nix
     ./home-manager.nix
-    ./hyprland.nix
     ./nix.nix
+    ./security.nix
     ./sddm.nix
     ./smartcard.nix
     ./stylix.nix

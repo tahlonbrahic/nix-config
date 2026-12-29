@@ -8,23 +8,32 @@
     audacity
     #betaflight-configurator
     blender
+    btrfs-assistant
+    chromium
     cura-appimage
     digital
     freecad
     gimp-with-plugins
     kicad
+    kitty
     librecad
     libreoffice
     mission-planner
     monero-gui
     #musescore
+    obsidian
+    openscad
+    orca-slicer
+    pavucontrol
     pdfstudio2024
+    prusa-slicer
     reaper
     simulide
+    #snapper-gui
+    super-slicer
+    vatprism
+    vlc
     vscodium
-    chromium
-    kitty
-    pavucontrol
   ];
 
   services = {

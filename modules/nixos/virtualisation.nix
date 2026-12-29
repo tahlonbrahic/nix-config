@@ -48,6 +48,9 @@
     distrobox
     dive
     docker-compose
+    qemu
+    qemu_kvm
+    virt-manager
   ];
 }
 

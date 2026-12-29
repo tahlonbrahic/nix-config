@@ -3,6 +3,16 @@
 {
   security.rtkit.enable = true;
 
+  environment.systemPackages = with pkgs; [
+      alsa-utils
+      alsa-ucm-conf
+      pipewire
+      wireplumber
+      pavucontrol
+      pamixer
+      playerctl
+  ];
+
   services = {
     pipewire = {
       alsa = {

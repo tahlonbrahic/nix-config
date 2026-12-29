@@ -134,44 +134,6 @@
     };
   };
 
-
   environment.systemPackages = with pkgs; [
-      gitit
-      alsa-utils
-      alsa-ucm-conf
-      pipewire
-      wireplumber
-      parallel
-      jq
-      killall
-      gnumake
-      fzf
-      gawk
-      ntfs3g
-      exfat
-      pavucontrol
-      pamixer
-      playerctl
-      vim
-      git
-      gitit
-      virt-manager
-      qemu_kvm
-      qemu
-      vlc
-      freecad
-      kicad
-      minicom
-      super-slicer
-      vatprism
-      chromium
-      iwgtk
-      openscad
-      prusa-slicer
-      xxd
-      btrfs-assistant
-      #snapper-gui
-      obsidian
-      boxxy
-    ];
+  ];
 }

@@ -5,7 +5,6 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.loader.systemd-boot.enable = true; boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices."luks-fe0d3142-cce0-44d2-90ca-3524d8a79698".device = "/dev/disk/by-uuid/fe0d3142-cce0-44d2-90ca-3524d8a79698";
 
   boot = {

@@ -9,8 +9,14 @@
 
   nix.assumeXdg = true;
 
-  programs.kitty = {
-    enable = true;
-    settings = {};
+  programs = {
+    kitty = {
+      enable = true;
+      settings = {};
+    };
+
+    zellij = {
+      enable = true;
+    };
   };
 }
