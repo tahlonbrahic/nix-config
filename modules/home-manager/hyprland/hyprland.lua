@@ -1,9 +1,9 @@
 -- Variables (Hyprdots style)
 local mainMod     = "SUPER"
 local term        = "kitty"
-local editor      = "zeditor"
+local editor      = "nvim"
 local browser     = "firefox"
-local fileManager = "dolphin"
+local fileManager = "luciole"
 
 -- Environment Variables
 local env_vars = {
@@ -52,13 +52,13 @@ hl.config({
     },
     general = {
         gaps_in = 5,
-        gaps_out = 8,
+        gaps_out = 10,
         border_size = 2,
         resize_on_border = true,
         layout = "dwindle",
     },
     decoration = {
-        rounding = 10,
+        rounding = 20,
         dim_special = 0.3,
         shadow = { enabled = false },
         blur = {
@@ -204,3 +204,13 @@ hl.bind("xf86AudioNext",         hl.dsp.exec_cmd("playerctl next"))
 hl.bind("xf86AudioPrev",         hl.dsp.exec_cmd("playerctl previous"))
 hl.bind("xf86Sleep",             hl.dsp.exec_cmd("systemctl suspend"))
 
+-- Layer Rules
+hl.layer_rule({
+  name = "noctalia-blur",
+  match = {
+    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+  },
+  ignore_alpha = 0.5,
+  blur = true,
+  blur_popups = true,
+})

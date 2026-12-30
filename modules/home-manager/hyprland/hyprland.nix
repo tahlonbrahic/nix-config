@@ -6,13 +6,10 @@
   ];
 
   programs = {
-    hyprlock = {
-      enable = true;
-      settings = {};
-    };
-
     noctalia = {
       enable = true;
+ 
+      # recommendedServices.enable = true;
 
       extraPackages = with pkgs; [
         gpu-screen-recorder
@@ -20,10 +17,43 @@
       ];
 
       settings = {
+        bar.default = {
+          start = [
+            "launcher"
+            "wallpaper"
+            "display_manager"
+            "workspaces"
+          ];
+          center = [
+            "clock"
+          ];
+          end = [
+            "phone_connect"
+            "media"
+            "tray"
+            "notifications"
+            "clipboard"
+            "network"
+            "bluetooth"
+            "volume"
+            "brightness"
+            "battery"
+            "control-center"
+            "session"
+          ];
+
+          widget = {
+            display_manager.type = "jonilchan/display-manager:bar";
+            phone_connect.type = "icefish/phone-connect:bar";
+          };
+        };
+
         plugins = {
           enabled = [
             "icefish/phone-connect"
+            "jonilchan/display-manager"
             "kenn/keybind-cheatsheet"
+            "knyrps/nix-search"
             "noctalia/mpvpaper"
             "noctalia/notes"
             "noctalia/screen_recorder"
