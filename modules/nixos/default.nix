@@ -9,6 +9,7 @@
     ./cli.nix
     ./display.nix
     ./home-manager.nix
+    ./network.nix
     ./nix.nix
     ./security.nix
     ./sddm.nix

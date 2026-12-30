@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 {
+  environment.systemPackages = with pkgs; [
+    nix-search-tv
+  ];
+
   nix = {
     channel.enable = false;
    
