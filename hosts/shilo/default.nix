@@ -112,17 +112,10 @@
     nspawn = {
       "shilo-debian" = {
          enable = true;
-
-         execConfig = {
-
-         };
-
-         filesConfig = {
-
-         };
-
-         networkConfig = {
-           VirtualEthernet = "no";
+         settings = {
+           Network = {
+             VirtualEthernet = "no";
+           };
          };
       };
     };
