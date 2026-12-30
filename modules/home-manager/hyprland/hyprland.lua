@@ -214,3 +214,5 @@ hl.layer_rule({
   blur = true,
   blur_popups = true,
 })
+
+pcall(require, "display-manager")

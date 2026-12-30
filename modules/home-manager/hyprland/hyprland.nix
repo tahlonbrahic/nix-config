@@ -3,6 +3,7 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
+    ./displays.nix
   ];
 
   programs = {
@@ -14,6 +15,7 @@
       extraPackages = with pkgs; [
         gpu-screen-recorder
         mpvpaper
+        (python3.withPackages (ps: [ps.pillow]))
       ];
 
       settings = {
@@ -41,11 +43,11 @@
             "control-center"
             "session"
           ];
-
-          widget = {
-            display_manager.type = "jonilchan/display-manager:bar";
-            phone_connect.type = "icefish/phone-connect:bar";
-          };
+        };
+        
+        widget = {
+          display_manager.type = "jonilchan/display-manager:widget";
+          phone_connect.type = "icefish/phone-connect:bar";
         };
 
         plugins = {
