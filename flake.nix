@@ -31,6 +31,10 @@
       url = "github:noctalia-dev/community-plugins";
       flake = false;
     };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, ... }:
