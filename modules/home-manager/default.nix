@@ -13,7 +13,9 @@
   programs = {
     kitty = {
       enable = true;
-      settings = {};
+      settings = {
+        remember_window_size = "no";
+      };
     };
 
     luciole = {
