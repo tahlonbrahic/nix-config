@@ -1,12 +1,16 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
+  sops.secrets."hosts/shilo/users/tahlon".neededForUsers = true;
+
   users.users.tahlon = {
     description = "Tahlon Brahic";
     extraGroups = [ "dialout" "gamemode" "libvirtd" "netadmin" "network" "networkmanager" "podman" "seat" "video" "wheel" "wireshark" ];
     isNormalUser = true;
     packages = with pkgs; [
     ];
+    shell = pkgs.fish;
+    hashedPasswordFile = config.sops.secrets."hosts/shilo/users/tahlon".path;
   };
 
   home-manager.users.tahlon = {
