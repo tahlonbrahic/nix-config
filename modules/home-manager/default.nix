@@ -26,17 +26,14 @@
     };
   };
 
-  # idk if this is even needed
-  # https://docs.noctalia.dev/luciole/file-picker/
-  # xdg.portal = {
-  #   enable = true;
-  #   extraPortals = [
-  #     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-  #     pkgs.xdg-desktop-portal-gtk
-  #   ];
-  #   config.common = {
-  #     default = [ "gtk" ];
-  #     "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
-  #   };
-  # };
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = "firefox.desktop";
+      "x-scheme-handler/http" = "firefox.desktop";
+      "x-scheme-handler/https" = "firefox.desktop";
+      "x-scheme-handler/about" = "firefox.desktop";
+      "x-scheme-handler/unknown" = "firefox.desktop";
+    };
+  };
 }
