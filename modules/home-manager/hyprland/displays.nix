@@ -1,5 +1,6 @@
 { config, inputs, lib, pkgs, ... }:
 
+# I don't think I like the complexity of this...
 {
   home.activation.seedNoctaliaDisplayManager = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     target="${config.xdg.configHome}/hypr/display-manager.lua"
